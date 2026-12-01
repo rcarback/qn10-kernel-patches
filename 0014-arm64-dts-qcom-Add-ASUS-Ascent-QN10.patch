@@ -27,8 +27,8 @@ embedded controller and the CDSP are not described.
 Signed-off-by: Richard T. Carback III <rick.carback@gmail.com>
 ---
  arch/arm64/boot/dts/qcom/Makefile             |    1 +
- .../boot/dts/qcom/glymur-asus-ascent-qn10.dts | 1560 +++++++++++++++++
- 2 files changed, 1561 insertions(+)
+ .../boot/dts/qcom/glymur-asus-ascent-qn10.dts | 1562 +++++++++++++++++
+ 2 files changed, 1563 insertions(+)
  create mode 100644 arch/arm64/boot/dts/qcom/glymur-asus-ascent-qn10.dts
 
 diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
@@ -48,7 +48,7 @@ new file mode 100644
 index 000000000..2a70d7977
 --- /dev/null
 +++ b/arch/arm64/boot/dts/qcom/glymur-asus-ascent-qn10.dts
-@@ -0,0 +1,1560 @@
+@@ -0,0 +1,1562 @@
 +// SPDX-License-Identifier: BSD-3-Clause
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
@@ -958,6 +958,13 @@ index 000000000..2a70d7977
 +&pcie4_port0 {
 +	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
 +	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
++
++	/* A16: link the root port to the M.2 E-key connector */
++	port {
++		pcie4_port0_ep: endpoint {
++			remote-endpoint = <&m2_e_pcie_ep>;
++		};
++	};
 +};
 +
 +/*
@@ -993,11 +1000,6 @@ index 000000000..2a70d7977
 +&pcie3b_port0 {
 +	reset-gpios = <&tlmm 155 GPIO_ACTIVE_LOW>;
 +	wake-gpios = <&tlmm 157 GPIO_ACTIVE_LOW>;
-+};
-+
-+/* A16: link the root port to the M.2 E-key connector */
-+&pcie4_port0_ep {
-+	remote-endpoint = <&m2_e_pcie_ep>;
 +};
 +
 +/*
